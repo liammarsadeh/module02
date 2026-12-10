@@ -1,0 +1,39 @@
+1. SPENDING BY CATEGORY
+| Category | 3 months ago | 2 months ago | Last month | Total |
+|-----------|--------------|--------------|------------|-------|
+| Housing | 2,205.40 | 2,212.10 | 2,253.50 | 6,671.00 |
+| Food | 756.95 | 847.60 | 760.60 | 2,365.15 |
+| Transport | 164.40 | 208.80 | 164.40 | 537.60 |
+| Subscriptions | 165.97 | 165.97 | 198.96 | 530.90 |
+| Insurance | 134.00 | 134.00 | 134.00 | 402.00 |
+| Leisure | 46.00 | 342.90 | 0.00 | 388.90 |
+| Health & School | 23.80 | 0.00 | 103.00 | 126.80 |
+| Total | 3,496.52 | 3,911.37 | 3,614.46 | 11,022.35 |
+
+2. ANOMALIES
+| Date | Label | Amount (€) | Problem |
+|------|-------|------------|---------|
+| 3 months ago, day 12 & 2 months ago, day 12 | DD STREAMGALAXY | 12.99 (x2 each month) | Duplicate direct debit: billed twice on the same day every month (€25.98/month instead of €12.99/month). |
+| Last month, day 12 | DD STREAMGALAXY | 15.99 & 12.99 | Still billed twice on the same day, plus an unannounced €3.00/month price increase on one of the two charges. |
+| 2 months ago, day 14 | CARD HYPERION SUPERMARKET | 132.40 (x2) | Duplicate card payment: the exact same €132.40 supermarket charge was debited twice on the same day. |
+| 3 months ago, 2 months ago, last month (days 7 & 8) | DD VOGON INSURANCE HOME & DD TOWEL INSURANCE HOME CONTENTS | 42.00 + 38.00 | Overlapping home insurance policies paid every month (€80.00/month total) instead of a single combined policy. |
+| Last month, day 14 | DD GALACTIC PRIME MONTHLY SUBSCRIPTION | 29.99 | Unexpected new recurring subscription appearing for the first time last month (likely an auto-renewed free trial). |
+
+3. SAVINGS
+| Saving | Calculation | Gain over a year (€) |
+|--------|-------------|----------------------|
+| Cancel the duplicate StreamGalaxy charge (and remove the €15.99 tier) | €15.99/month × 12 months | 191.88 |
+| Cancel the unwanted Galactic Prime monthly subscription | €29.99/month × 12 months | 359.88 |
+| Cancel Light City-specific subscriptions & passes after moving (Zaphod Fitness €45.00 + Residence Parking €60.00 + Light City Transport Pass x2 €96.00) | (€45.00 + €60.00 + €96.00) = €201.00/month × 12 months | 2,412.00 |
+
+4. MONTHLY BUDGET ON MAGRATHEA
+| Item | Monthly amount (€) | Comment |
+|-----------|--------------------|---------|
+| Rent | 1,650.00 | New Magrathea rent including charges (replaces €2,050.00 rent, €60.00 Light City parking, and ~€95.37 electricity). |
+| Food & Groceries | 720.00 | Supermarkets (~€575.00/month excluding the €132.40 duplicate charge), school canteen (€110.00), and occasional dining (~€35.00). |
+| Transport (Fuel) | 85.00 | Spacecar fuel (~€83.20/month 3-month average); Light City transport passes (€96.00/month) cancelled. |
+| Telecom & Subscriptions | 107.98 | Broadband (€35.00) + Mobile Plan x2 (€50.00) + 1 StreamGalaxy (€12.99) + Babel Music Family (€9.99); duplicate StreamGalaxy, Galactic Prime, and Zaphod Fitness Light City cancelled. |
+| Insurance | 96.00 | Spacecar insurance (€54.00) + single home policy (€42.00); duplicate €38.00/month home contents policy cancelled. |
+| Leisure & Family | 130.00 | Cinema, outings, books, and children's activities (matches €129.63/month 3-month average). |
+| Health & School Supplies | 45.00 | Pharmacy and school stationery (matches €42.27/month 3-month average). |
+| Total | 2,833.98 | Leaves €3,166.02/month from the €6,000.00 household salary income (saving €840.14/month more than the €3,674.12 Light City average). |

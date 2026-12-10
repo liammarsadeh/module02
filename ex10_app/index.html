@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magrathea Move Planner</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-accent: #1e293b;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #d97706;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 42%, #f1f5f9 42.1%, #f1f5f9 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .app-container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero {
+      color: #ffffff;
+      text-align: center;
+      padding: 8px 4px 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(217, 119, 6, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Countdown */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .time-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 8px;
+      text-align: center;
+    }
+
+    .time-value {
+      display: block;
+      font-size: clamp(1.65rem, 4.5vw, 2.3rem);
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .time-label {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .move-reached {
+      display: none;
+      text-align: center;
+      padding: 16px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    /* Progress Bar */
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-percent {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--success);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-count {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Add Task Form */
+    .task-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .task-input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .task-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .btn-add {
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: #ffffff;
+      background: var(--primary);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn-add:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-add:active {
+      transform: translateY(1px);
+    }
+
+    /* Filters */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--bg);
+      color: #ffffff;
+      border-color: var(--bg);
+    }
+
+    .btn-clear {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 4px 2px;
+    }
+
+    .btn-clear:hover {
+      color: var(--danger);
+    }
+
+    /* Task List */
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .task-item.done {
+      background: #f0fdf4;
+      border-color: #dcfce7;
+    }
+
+    .task-checkbox {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .task-label {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.96rem;
+      color: var(--text);
+      cursor: pointer;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .task-item.done .task-label {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .btn-delete {
+      flex-shrink: 0;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-delete:hover {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      border: 1.5px dashed var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Responsive Phone View */
+    @media (max-width: 600px) {
+      body {
+        padding: 18px 12px 32px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .countdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .task-form {
+        flex-direction: column;
+      }
+
+      .btn-add {
+        width: 100%;
+      }
+
+      .task-item {
+        padding: 11px 12px;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container">
+    <header class="hero">
+      <span class="badge">Relocation Dashboard</span>
+      <h1>Magrathea Move Planner</h1>
+      <p>Track your countdown and checklist offline — saved automatically in your browser.</p>
+    </header>
+
+    <!-- 1. Countdown Card -->
+    <section class="card" aria-label="Move countdown">
+      <div class="section-header">
+        <h2 class="section-title">Countdown to Moving Day</h2>
+        <span class="section-subtitle">Target: Thursday, January 14, 2027 at 08:00</span>
+      </div>
+      <div id="countdownGrid" class="countdown-grid">
+        <div class="time-box">
+          <span id="cdDays" class="time-value">00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-box">
+          <span id="cdHours" class="time-value">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-box">
+          <span id="cdMinutes" class="time-value">00</span>
+          <span class="time-label">Minutes</span>
+        </div>
+        <div class="time-box">
+          <span id="cdSeconds" class="time-value">00</span>
+          <span class="time-label">Seconds</span>
+        </div>
+      </div>
+      <div id="moveReached" class="move-reached">
+        Moving day has arrived — welcome to Magrathea!
+      </div>
+    </section>
+
+    <!-- 2. Progress Bar Card -->
+    <section class="card" aria-label="Task completion progress">
+      <div class="section-header">
+        <h2 class="section-title">Preparation Progress</h2>
+        <span id="progressCount" class="progress-count">0 of 0 tasks done</span>
+      </div>
+      <div class="progress-meta">
+        <span id="progressPercent" class="progress-percent">0%</span>
+        <span class="section-subtitle">Updates automatically as you tick tasks</span>
+      </div>
+      <div
+        id="progressTrack"
+        class="progress-track"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        aria-label="Percentage of completed tasks"
+      >
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- 3. Task List Card -->
+    <section class="card" aria-label="Moving task checklist">
+      <div class="section-header">
+        <h2 class="section-title">Moving Checklist</h2>
+        <span class="section-subtitle">Add, tick, or delete tasks</span>
+      </div>
+
+      <form id="taskForm" class="task-form" autocomplete="off">
+        <input
+          id="taskInput"
+          class="task-input"
+          type="text"
+          placeholder="Add a moving task (e.g., Cancel Light City broadband)..."
+          aria-label="New task"
+          maxlength="160"
+          required
+        >
+        <button type="submit" class="btn-add">Add Task</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filter-group" role="tablist" aria-label="Filter tasks">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="todo">To Do</button>
+          <button type="button" class="filter-btn" data-filter="done">Done</button>
+        </div>
+        <button type="button" id="clearDoneBtn" class="btn-clear">Clear completed</button>
+      </div>
+
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+
+    <footer>
+      Works offline • Target date: 5 weeks from December 10, 2026 (Jan 14, 2027, 08:00)
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Target move date: exactly 5 weeks (35 days) from Thursday, Dec 10, 2026 at 08:00 AM local time
+      const MOVE_DATE = new Date(2027, 0, 14, 8, 0, 0);
+      const STORAGE_KEY = "magrathea_move_planner_tasks_v1";
+
+      const DEFAULT_TASKS = [
+        { id: "seed-1", text: "Confirm moving truck and packing boxes", done: true },
+        { id: "seed-2", text: "Cancel duplicate Light City home insurance and gym membership", done: false },
+        { id: "seed-3", text: "Pack family essentials and travel documents", done: false },
+        { id: "seed-4", text: "Notify school and transfer children's records to Magrathea", done: false },
+        { id: "seed-5", text: "Forward mail and update bank address", done: false }
+      ];
+
+      let currentFilter = "all";
+      let tasks = loadTasks();
+
+      const cdDays = document.getElementById("cdDays");
+      const cdHours = document.getElementById("cdHours");
+      const cdMinutes = document.getElementById("cdMinutes");
+      const cdSeconds = document.getElementById("cdSeconds");
+      const countdownGrid = document.getElementById("countdownGrid");
+      const moveReached = document.getElementById("moveReached");
+
+      const progressPercent = document.getElementById("progressPercent");
+      const progressCount = document.getElementById("progressCount");
+      const progressFill = document.getElementById("progressFill");
+      const progressTrack = document.getElementById("progressTrack");
+
+      const taskForm = document.getElementById("taskForm");
+      const taskInput = document.getElementById("taskInput");
+      const taskList = document.getElementById("taskList");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const clearDoneBtn = document.getElementById("clearDoneBtn");
+
+      function loadTasks() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw === null) {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_TASKS));
+            return DEFAULT_TASKS.slice();
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return DEFAULT_TASKS.slice();
+        }
+      }
+
+      function saveTasks() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        } catch (err) {
+          // Storage disabled or full; keep operating in memory
+        }
+      }
+
+      function pad(num) {
+        return String(num).padStart(2, "0");
+      }
+
+      function updateCountdown() {
+        const now = new Date();
+        const diffMs = MOVE_DATE.getTime() - now.getTime();
+
+        if (diffMs <= 0) {
+          countdownGrid.style.display = "none";
+          moveReached.style.display = "block";
+          return;
+        }
+
+        const totalSeconds = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        cdDays.textContent = String(days);
+        cdHours.textContent = pad(hours);
+        cdMinutes.textContent = pad(minutes);
+        cdSeconds.textContent = pad(seconds);
+      }
+
+      function updateProgress() {
+        const total = tasks.length;
+        const completed = tasks.filter(function (t) { return t.done; }).length;
+        const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+        progressPercent.textContent = pct + "%";
+        progressCount.textContent = completed + " of " + total + (total === 1 ? " task done" : " tasks done");
+        progressFill.style.width = pct + "%";
+        progressTrack.setAttribute("aria-valuenow", String(pct));
+      }
+
+      function renderTasks() {
+        taskList.innerHTML = "";
+
+        const visibleTasks = tasks.filter(function (task) {
+          if (currentFilter === "todo") return !task.done;
+          if (currentFilter === "done") return task.done;
+          return true;
+        });
+
+        if (visibleTasks.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "empty-state";
+          if (tasks.length === 0) {
+            empty.textContent = "No tasks yet. Add your first moving task above!";
+          } else if (currentFilter === "todo") {
+            empty.textContent = "All tasks are completed — nice work!";
+          } else {
+            empty.textContent = "No completed tasks yet.";
+          }
+          taskList.appendChild(empty);
+          updateProgress();
+          return;
+        }
+
+        visibleTasks.forEach(function (task) {
+          const li = document.createElement("li");
+          li.className = "task-item" + (task.done ? " done" : "");
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.className = "task-checkbox";
+          checkbox.id = "chk-" + task.id;
+          checkbox.checked = task.done;
+          checkbox.addEventListener("change", function () {
+            toggleTask(task.id);
+          });
+
+          const label = document.createElement("label");
+          label.className = "task-label";
+          label.setAttribute("for", checkbox.id);
+          label.textContent = task.text;
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-delete";
+          delBtn.textContent = "Delete";
+          delBtn.setAttribute("aria-label", "Delete task: " + task.text);
+          delBtn.addEventListener("click", function () {
+            deleteTask(task.id);
+          });
+
+          li.appendChild(checkbox);
+          li.appendChild(label);
+          li.appendChild(delBtn);
+          taskList.appendChild(li);
+        });
+
+        updateProgress();
+      }
+
+      function addTask(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        tasks.unshift({
+          id: "t-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+          text: clean,
+          done: false
+        });
+        saveTasks();
+        renderTasks();
+      }
+
+      function toggleTask(id) {
+        tasks = tasks.map(function (t) {
+          if (t.id === id) {
+            return { id: t.id, text: t.text, done: !t.done };
+          }
+          return t;
+        });
+        saveTasks();
+        renderTasks();
+      }
+
+      function deleteTask(id) {
+        tasks = tasks.filter(function (t) { return t.id !== id; });
+        saveTasks();
+        renderTasks();
+      }
+
+      taskForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        addTask(taskInput.value);
+        taskInput.value = "";
+        taskInput.focus();
+      });
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentFilter = btn.getAttribute("data-filter");
+          filterButtons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          renderTasks();
+        });
+      });
+
+      clearDoneBtn.addEventListener("click", function () {
+        tasks = tasks.filter(function (t) { return !t.done; });
+        saveTasks();
+        renderTasks();
+      });
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderTasks();
+    })();
+  </script>
+</body>
+</html>

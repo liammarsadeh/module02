@@ -1,0 +1,21 @@
+FRACTIONS
+
+WHAT IS A FRACTION?
+A fraction shows part of a whole that has been cut into EQUAL pieces.
+It has two numbers separated by a line:
+- The BOTTOM number (denominator) tells you how many equal pieces make the whole.
+- The TOP number (numerator) tells you how many of those pieces you have.
+
+AN EVERYDAY EXAMPLE
+Imagine a pizza cut into 8 equal slices:
+- If you eat 3 slices, you ate 3/8 of the pizza (3 slices out of 8 equal slices).
+- If you eat 4 slices, you ate 4/8 of the pizza—which is the exact same amount as 1/2 (half the pizza!).
+- If you have 12 marbles and share 1/4 of them with a friend, you split the 12 marbles into 4 equal groups (12 ÷ 4 = 3), so 1/4 of 12 is 3 marbles.
+
+REMEMBER
+- All pieces of a fraction MUST be the exact same size.
+- Different fractions can show the same amount (like 1/2 and 2/4)—these are called equivalent fractions.
+- Whatever you multiply or divide the bottom number by, do the exact same thing to the top number.
+- To compare or add two fractions with different bottom numbers, first rewrite them so they share the same bottom number (for example: 1/2 + 1/4 becomes 2/4 + 1/4 = 3/4).
+- When adding fractions with the same bottom number, add ONLY the top numbers—keep the bottom number the same!
+- To find a fraction like 1/4 of a group of objects, divide the total by the bottom number.

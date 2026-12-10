@@ -1,0 +1,24 @@
+QUESTION 1
+- Question: A chocolate bar is broken into 10 equal squares. You eat 7 squares. What fraction of the chocolate bar did you eat?
+- AI's answer: 7/10
+- Check: ✅ correct
+
+QUESTION 2
+- Question: Which fraction is equal to 1/2: 3/6 or 3/8?
+- AI's answer: 3/6
+- Check: ✅ correct
+
+QUESTION 3
+- Question: Which fraction is bigger: 3/4 or 5/8? Explain why.
+- AI's answer: 3/4 is bigger, because 3/4 = 6/8, and 6/8 is bigger than 5/8.
+- Check: ✅ correct
+
+QUESTION 4
+- Question: You have 15 stickers and give 1/3 of them to your friend. How many stickers did you give?
+- AI's answer: 5 stickers (15 ÷ 3 = 5).
+- Check: ✅ correct
+
+QUESTION 5
+- Question: Fill in the blank: 1/2 + 1/6 = ....
+- AI's answer: 4/6 (which can also be simplified to 2/3).
+- Check: ✅ correct
